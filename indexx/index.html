@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 DANIII</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0 10px 25px;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, #39265c, #101020 75%);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 22px 10px;
+}
+
+h1 {
+  color: #e5a7ff;
+  text-shadow: 0 0 15px #a344ff;
+  letter-spacing: 2px;
+  font-size: clamp(23px, 6vw, 34px);
+  overflow-wrap: anywhere;
+}
+
+.sub {
+  color: #c4b3dd;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  background: rgba(39,30,67,.96);
+  border: 1px solid #b16be8;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 0 25px #9637cc44;
+}
+
+#nivel {
+  color: #e0a5ff;
+}
+
+#pista {
+  color: #d3c8e7;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+#dibujo {
+  font-size: clamp(55px, 15vw, 75px);
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px;
+}
+
+#palabra {
+  font-size: clamp(19px, 6vw, 32px);
+  letter-spacing: clamp(3px, 1.5vw, 7px);
+  color: #f0b5ff;
+  margin: 30px 0;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+#teclado {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 20px;
+}
+
+#teclado button {
+  background: #49336e;
+  border: 1px solid #bd78ec;
+  color: white;
+  padding: 10px 2px;
+  min-height: 42px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: clamp(12px, 3.5vw, 16px);
+  cursor: pointer;
+  min-width: 0;
+}
+
+#teclado button:hover:not(:disabled) {
+  background: #a14bca;
+  box-shadow: 0 0 12px #d56aff;
+}
+
+#teclado button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+#mensaje {
+  min-height: 45px;
+  color: #ffe28c;
+  margin: 18px 0;
+  font-weight: bold;
+}
+
+#vidas {
+  font-size: clamp(22px, 7vw, 30px);
+  letter-spacing: 5px;
+}
+
+#progreso {
+  color: #c4b3dd;
+  font-size: 13px;
+}
+
+.accion {
+  padding: 12px 18px;
+  background: linear-gradient(90deg,#8747d4,#d14eac);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.accion:hover {
+  box-shadow: 0 0 15px #e6aaff;
+  transform: scale(1.03);
+}
+
+#juego, #final, #cartaFinal {
+  display: none;
+}
+
+/* MENU */
+
+#menu h2 {
+  color: #e5a7ff;
+}
+
+.menuEmoji {
+  font-size: clamp(55px, 15vw, 75px);
+  margin: 15px;
+}
+
+#menu p {
+  line-height: 1.7;
+  color: #eee0ff;
+}
+
+/* CARTA */
+
+.contenidoCarta {
+  background: #fff5f8;
+  color: #713c62;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.8;
+  text-align: left;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.contenidoCarta h2 {
+  text-align: center;
+  color: #bd5798;
+}
+
+.firma {
+  text-align: center;
+  color: #bd5798;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.corazones {
+  font-size: clamp(23px, 7vw, 30px);
+  margin: 15px;
+}
+
+/* CELULARES */
+
+@media (max-width: 380px) {
+
+  body {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .panel {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  #teclado {
+    gap: 4px;
+  }
+
+  #teclado button {
+    min-height: 38px;
+    padding: 8px 1px;
+  }
+
+  .contenidoCarta {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  header {
+    padding: 15px 5px;
+  }
+}
+
+/* TABLETS Y PANTALLAS GRANDES */
+
+@media (min-width: 700px) {
+  .panel {
+    max-width: 520px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💜 DANIII 💜</h1>
+  <p class="sub">UN JUEGO CON MUCHO CARIÑO</p>
+  <p>✨ .</p>
+</header>
+
+<!-- MENU PRINCIPAL -->
+
+<div class="panel" id="menu">
+
+  <div class="menuEmoji">💜 ✨ 💜</div>
+
+  <h2>¡HOLA, DANIII! 🥰</h2>
+
+  <p>
+    
+  </p>
+
+  <p>
+    ¿Espero lo complete? 💌
+  </p>
+
+  <div class="corazones">
+    ❤️ 💗 🦋 💗 ❤️
+  </div>
+
+  <button class="accion" onclick="comenzarJuego()">
+    💜 COMENZAR
+  </button>
+
+  <p style="color:#c4b3dd; font-size:12px;">
+    Una pequeña sorpresa le espera... ✨
+  </p>
+
+</div>
+
+<!-- JUEGO -->
+
+<div class="panel" id="juego">
+
+  <h2 id="nivel"></h2>
+
+  <p id="progreso"></p>
+
+  <div id="dibujo">💜</div>
+
+  <p id="pista"></p>
+
+  <div id="palabra"></div>
+
+  <p>Vidas disponibles:</p>
+
+  <div id="vidas">❤️ ❤️ ❤️</div>
+
+  <p>Errores: <span id="errores">0</span> / 3</p>
+
+  <div id="teclado"></div>
+
+  <div id="mensaje">
+    ¡Seleccione una letra!
+  </div>
+
+  <button class="accion" onclick="reiniciarNivel()">
+    🔄 Reiniciar nivel
+  </button>
+
+</div>
+
+<!-- PANTALLA DE VICTORIA -->
+
+<div class="panel" id="final">
+
+  <h1>🎉 ¡LO LOGRASTE!</h1>
+
+  <div style="font-size:65px">💜 🥰 💜</div>
+
+  <p>¡Descubrió todas las respuestas especiales!</p>
+
+  <p>Ha desbloqueado una sorpresa...</p>
+
+  <div class="corazones">❤️ 💗 ❤️</div>
+
+  <button class="accion" onclick="verCarta()">
+    💌 VER MI CARTA
+  </button>
+
+</div>
+
+<!-- CARTA ESPECIAL -->
+
+<div class="panel" id="cartaFinal">
+
+  <div style="font-size:55px">💌</div>
+
+  <h1>PARA DANII ❤️</h1>
+
+  <div class="contenidoCarta">
+
+    <h2>Mi persona especial 💜</h2>
+
+    <p>
+      Hola Daniii, quiero que sepa que usted es alguien
+      muy especial e importante para mí. Es ese ser de luz
+      que ilumina mis días jajaja.
+    </p>
+
+    <p>
+      Sé que no siempre todo es perfecto, que a veces
+      puede enojarse, estresarse o tener días difíciles,
+      mi intención no es hacerla enojar ni hacerla sentir
+      mal.
+    </p>
+
+    <p>
+      Nunca deje de ser esa persona única, con esos
+      pequeños detalles que la hacen diferente.
+    </p>
+
+    <p>
+      La extraño y nunca olvide que hay alguien que le tiene
+      un cariño muy especial. ❤️
+    </p>
+
+    <div class="firma">
+      Con mucho cariño 💌
+      <br><br>
+      ❤️ Usted es una persona única con el
+      "SI PUES" ❤️
+    </div>
+
+  </div>
+
+  <div class="corazones">💗 💜 💗</div>
+
+  <button class="accion" onclick="volverInicio()">
+    🔄 VOLVER AL MENÚ
+  </button>
+
+</div>
+
+<script>
+
+// ACERTIJOS
+
+const niveles = [
+
+ {
+  categoria: "💜 NIVEL 1",
+  pista: "ES MI SER DE LUZ QUE ILUMINA MI VIDA.",
+  palabra: "DANI",
+  emoji: "🌟"
+ },
+
+ {
+  categoria: "🥰 NIVEL 2",
+  pista: "ACEPTAR ALGO QUE DICE OTRA PERSONA.",
+  palabra: "SIPUES",
+  emoji: "💬"
+ },
+
+ {
+  categoria: "😤 NIVEL 3",
+  pista: "PERSONA QUE SE ENOJA Y SE ESTRESA FÁCILMENTE.",
+  palabra: "HALI",
+  emoji: "😤"
+ },
+
+ {
+  categoria: "❤️ NIVEL 4",
+  pista: "LA PERSONA MÁS ESPECIAL.",
+  palabra: "HALICITA",
+  emoji: "🥰"
+ }
+
+];
+
+// VARIABLES
+
+let nivelActual = 0;
+let palabra = "";
+let elegidas = [];
+let errores = 0;
+let terminado = false;
+
+const MAX_VIDAS = 3;
+
+// COMENZAR JUEGO
+
+function comenzarJuego() {
+
+ document.getElementById("menu").style.display = "none";
+
+ document.getElementById("juego").style.display = "block";
+
+ nivelActual = 0;
+
+ iniciar();
+
+ window.scrollTo({
+   top: 0,
+   behavior: "smooth"
+ });
+
+}
+
+// INICIAR NIVEL
+
+function iniciar() {
+
+ palabra = niveles[nivelActual].palabra;
+
+ elegidas = [];
+
+ errores = 0;
+
+ terminado = false;
+
+ document.getElementById("nivel").textContent =
+   niveles[nivelActual].categoria;
+
+ document.getElementById("progreso").textContent =
+   "DESAFÍO " + (nivelActual + 1) +
+   " DE " + niveles.length;
+
+ document.getElementById("pista").textContent =
+   "🔎 " + niveles[nivelActual].pista;
+
+ document.getElementById("mensaje").textContent =
+   "Seleccione las letras para descubrir la respuesta.";
+
+ dibujar();
+
+ crearTeclado();
+
+}
+
+// MOSTRAR PALABRA Y VIDAS
+
+function dibujar() {
+
+ document.getElementById("palabra").textContent =
+   palabra.split("").map(letra =>
+     elegidas.includes(letra) ? letra : "_"
+   ).join(" ");
+
+ document.getElementById("errores").textContent =
+   errores;
+
+ document.getElementById("vidas").textContent =
+   "❤️ ".repeat(MAX_VIDAS - errores) +
+   "🖤 ".repeat(errores);
+
+ document.getElementById("dibujo").textContent =
+   niveles[nivelActual].emoji;
+
+}
+
+// CREAR TECLADO
+
+function crearTeclado() {
+
+ const teclado = document.getElementById("teclado");
+
+ teclado.innerHTML = "";
+
+ "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").forEach(letra => {
+
+   const boton = document.createElement("button");
+
+   boton.textContent = letra;
+
+   boton.onclick = () => elegir(letra, boton);
+
+   teclado.appendChild(boton);
+
+ });
+
+}
+
+// SELECCIONAR LETRA
+
+function elegir(letra, boton) {
+
+ if(terminado) return;
+
+ boton.disabled = true;
+
+ if(palabra.includes(letra)) {
+
+   elegidas.push(letra);
+
+   document.getElementById("mensaje").textContent =
+     "💜 ¡CORRECTO! ESA LETRA SÍ ESTÁ.";
+
+ } else {
+
+   errores++;
+
+   document.getElementById("mensaje").textContent =
+     "❌ LETRA INCORRECTA. ¡CUIDE SUS VIDAS!";
+
+ }
+
+ dibujar();
+
+ comprobar();
+
+}
+
+// COMPROBAR RESPUESTA
+
+function comprobar() {
+
+ const gana = palabra.split("").every(letra =>
+   elegidas.includes(letra)
+ );
+
+ if(gana) {
+
+   terminado = true;
+
+   document.getElementById("mensaje").textContent =
+     "🎉 ¡RESPUESTA DESCUBIERTA!";
+
+   document.getElementById("teclado").innerHTML = "";
+
+   const boton = document.createElement("button");
+
+   boton.className = "accion";
+
+   boton.textContent =
+     nivelActual === niveles.length - 1
+     ? "💌 TERMINAR JUEGO"
+     : "SIGUIENTE NIVEL ➜";
+
+   boton.onclick = siguienteNivel;
+
+   document.getElementById("teclado").appendChild(boton);
+
+ }
+
+ else if(errores >= MAX_VIDAS) {
+
+   terminado = true;
+
+   document.getElementById("mensaje").textContent =
+     "💔 ¡SE QUEDÓ SIN VIDAS!";
+
+   document.getElementById("teclado").innerHTML = "";
+
+   const boton = document.createElement("button");
+
+   boton.className = "accion";
+
+   boton.textContent = "🔄 INTENTAR OTRA VEZ";
+
+   boton.onclick = iniciar;
+
+   document.getElementById("teclado").appendChild(boton);
+
+ }
+
+}
+
+// SIGUIENTE NIVEL
+
+function siguienteNivel() {
+
+ nivelActual++;
+
+ if(nivelActual >= niveles.length) {
+
+   document.getElementById("juego").style.display = "none";
+
+   document.getElementById("final").style.display = "block";
+
+   window.scrollTo({
+     top: 0,
+     behavior: "smooth"
+   });
+
+ } else {
+
+   iniciar();
+
+ }
+
+}
+
+// REINICIAR NIVEL
+
+function reiniciarNivel() {
+ iniciar();
+}
+
+// ABRIR CARTA
+
+function verCarta() {
+
+ document.getElementById("final").style.display = "none";
+
+ document.getElementById("cartaFinal").style.display = "block";
+
+ window.scrollTo({
+   top: 0,
+   behavior: "smooth"
+ });
+
+}
+
+// VOLVER AL MENU
+
+function volverInicio() {
+
+ document.getElementById("cartaFinal").style.display = "none";
+
+ document.getElementById("juego").style.display = "none";
+
+ document.getElementById("menu").style.display = "block";
+
+ window.scrollTo({
+   top: 0,
+   behavior: "smooth"
+ });
+
+}
+
+</script>
+
+</body>
+</html>
